@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 网络权限，从 iOS 14 开始，访问本地网络需要明确声明理由，否则应用会被拒绝 -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>需要扫描本地网络设备以提供服务</string>
+    <key>NSMulticastServiceUsageDescription</key>
+    <string>需要加入多播组以实现群组通信</string>
+    <!-- 使用 Bonjour/mDNS 服务发现，则需要添加 -->
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_tickstep_uniplugin_service._udp</string>
+    </array>
+    <!-- 申请更广泛的网络访问权限，本地网络查找 -->
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+    <!-- 后台网络使用，应用需要在后台运行服务器 -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>network</string>
+    </array>
+</dict>
+</plist>

@@ -1,0 +1,119 @@
+{
+  "id": "ts-udp-tool",
+  "displayName": "UDP网络服务插件，支持UDP服务端、UDP客户端功能。常用于局域网进行设备发现",
+  "version": "1.0.3",
+  "description": "为uniapp提供原生UDP网络通信的能力，支持单播、组播、广播。支持UDP服务端、UDP客户端功能。适用于物联网、智能家居、iot等场景。支持苹果iOS、安卓android、鸿蒙harmony平台。",
+  "keywords": [
+    "udp",
+    "网络通信",
+    "设备发现",
+    "广播",
+    "iot"
+],
+  "repository": "",
+  "engines": {
+    "HBuilderX": "^4.66",
+    "uni-app": "^4.66",
+    "uni-app-x": "^4.66"
+  },
+  "dcloudext": {
+    "type": "uts",
+    "sale": {
+      "regular": {
+        "price": "19.90"
+      },
+      "sourcecode": {
+        "price": "499.00"
+      }
+    },
+    "contact": {
+      "qq": "1254525673"
+    },
+    "declaration": {
+      "ads": "无",
+      "data": "插件不采集任何数据",
+      "permissions": "请查看上面文档说明"
+    },
+    "npmurl": "",
+    "darkmode": "x",
+    "i18n": "x",
+    "widescreen": "x"
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "cloud": {
+        "tcb": "√",
+        "aliyun": "√",
+        "alipay": "√"
+      },
+      "client": {
+        "uni-app": {
+          "vue": {
+            "vue2": "x",
+            "vue3": "x"
+          },
+          "web": {
+            "safari": "x",
+            "chrome": "x"
+          },
+          "app": {
+            "vue": "x",
+            "nvue": "x",
+            "android": {
+                "extVersion": "1.0.3",
+                "minVersion": "21"
+            },
+            "ios": {
+                "extVersion": "1.0.3",
+                "minVersion": "14"
+            },
+            "harmony": {
+                "extVersion": "1.0.3",
+                "minVersion": "12"
+            }
+          },
+          "mp": {
+            "weixin": "x",
+            "alipay": "x",
+            "toutiao": "x",
+            "baidu": "x",
+            "kuaishou": "x",
+            "jd": "x",
+            "harmony": "x",
+            "qq": "x",
+            "lark": "x"
+          },
+          "quickapp": {
+            "huawei": "x",
+            "union": "x"
+          }
+        },
+        "uni-app-x": {
+          "web": {
+            "safari": "x",
+            "chrome": "x"
+          },
+          "app": {
+            "android": {
+                "extVersion": "1.0.3",
+                "minVersion": "21"
+            },
+            "ios": {
+                "extVersion": "1.0.3",
+                "minVersion": "14"
+            },
+            "harmony": {
+                "extVersion": "1.0.3",
+                "minVersion": "12"
+            }
+          },
+          "mp": {
+            "weixin": "x"
+          }
+        }
+      }
+    }
+  }
+}

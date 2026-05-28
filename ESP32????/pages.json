@@ -1,0 +1,28 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "设备连接",
+        "navigationBarBackgroundColor": "#1d2021",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#1d2021"
+      }
+    },
+    {
+      "path": "pages/console/console",
+      "style": {
+        "navigationBarTitleText": "ESP32 实验室",
+        "navigationBarBackgroundColor": "#1d2021",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#1d2021"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "ESP32 智慧终端",
+    "navigationBarBackgroundColor": "#1d2021",
+    "backgroundColor": "#1d2021"
+  }
+}

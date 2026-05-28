@@ -1,0 +1,10 @@
+menu "Smart Monitor"
+
+config AI_LLM_API_KEY
+    string "DeepSeek API key"
+    default ""
+    help
+        DeepSeek API key used by the AI question feature.
+        Keep this value in local sdkconfig only. Do not commit real keys.
+
+endmenu

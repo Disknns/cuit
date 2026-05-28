@@ -1,0 +1,221 @@
+/**
+ * 设置插件日志级别的函数类型定义
+ * @function
+ * 
+ * @param {string} level - 要设置的日志级别，可选值包括：
+ *   - `off` : 关闭插件日志（默认）
+ *   - `debug` : 开启插件调试日志
+ * 
+ * @returns {void} 此函数不返回任何值
+ */
+export type UtsSetUdpPluginLogLevel = (level : string) => void
+
+////////////////////// UDP相关定义 //////////////////////
+/**
+ * 统一错误消息对象类型定义
+ * 
+ * @property {number} code - 错误代码/状态码
+ *   - `0`: 成功
+ *   - `9999`: 错误
+ * @property {string} msg - 可读的错误描述信息
+ */
+export type UtsErrorMessage = {
+    code : number
+    msg : string
+}
+/**
+ * UDP链接会话信息
+ * 
+ * @property {string} broadcastType - UdpSocket类型。
+ *  - `unicast` : 单播
+ *  - `multicast` : 组播
+ *  - `broadcast` : 广播
+ * @property {string} localAddress - 本地IP地址
+ * @property {number} localPort - 本地端口
+ * @property {string} remoteAddress - 远端IP地址
+ * @property {number} remotePort - 远端端口
+ * @property {number} createTime - 链接创建的时间戳，毫秒 
+ */
+export type UtsUdpSocketSession = {
+    broadcastType : string
+    localAddress : string
+    localPort : number
+    remoteAddress : string
+    remotePort : number
+    createTime : number
+}
+/**
+ * UDP链路会话列表
+ * 
+ * @property {Array<UtsUdpSocketSession>} udpSessionList - 链路会话列表
+ */
+export type UtsUdpSocketSessionList = {
+    udpSocketList : Array<UtsUdpSocketSession>
+}
+
+////////////////////// 服务端相关定义 //////////////////////
+
+/**
+ * 创建UDP服务端链接配置类
+ * 
+ * @property {number} listenLocalPort - 绑定的本地端口。如果不设置或者为0代表系统会随机使用一个可用的本地端口。适用：android,iOS,harmony平台
+ * @property {string} dataType - 必填，数据格式类型，设置接收的客户端发送过来的数据格式。适用：android,iOS,harmony平台
+ *  - `text` : 文本，使用UTF-8编码。默认格式。
+ *  - `hex` : 十六进制HEX字符串格式
+ *  - `byte` : byte数组，原始二进制字节流
+ * @property {string} broadcastType - 必填，UdpSocket类型。适用：android,iOS,harmony平台
+ *  - `unicast` : 单播。适用：android,iOS,harmony平台
+ *  - `multicast` : 组播。适用：android,harmony平台。注意：iOS平台不支持组播功能
+ *  - `broadcast` : 广播。适用：android,iOS,harmony平台
+ * @property {string} multicastGroup - 组播地址，broadcastType为组播类型必填。适用：android,iOS,harmony平台
+ *  - `局域网组播` : 使用 239.0.0.0/8，避免与公网组播冲突。局域网内组播样例：239.1.1.10、239.192.1.100
+ *  - `跨网段组播` : 使用 224.0.1.0/24，需要确保路由器支持组播路由（如PIM协议）
+ * @property {string} multicastInterfaceAddress - 组播绑定的网络接口地址。适用：android平台
+ * @property {string} forceSenderUsingBindPort - 强制服务端发送消息的端口复用listenLocalPort端口。iOS端默认使用随机端口。适用：iOS平台
+ */
+export type UtsUdpServerConfig = {
+    listenLocalPort ?: number
+    dataType : string
+    broadcastType : string
+    multicastGroup ?: string
+    multicastInterfaceAddress ?: string
+    forceSenderUsingBindPort ?: boolean
+}
+/**
+ * UDP服务端发送消息
+ *  
+ * @property {string} destAddress - 目标地址。不同socket类型含义不一样
+ * - `单播` : 指定为目标IP地址。必填。
+ * - `广播` : 指定广播的网络地址，例如：192.168.50.255代表192.168.50.x子网的广播。255.255.255.255代表全网广播
+ * - `组播` : 无用值。可以忽略本参数
+ * @property {number} destPort - 目标端口。不同socket类型含义不一样
+ * - `单播` : 指定为目标端口。必填并且不能为0
+ * - `广播` : 指定广播的端口。必填并且不能为0
+ * - `组播` : 指定组播的端口。必填并且不能为0
+ * @property {string} dataType - 数据类型
+ *  - `text` : 文本，使用UTF-8编码
+ *  - `hex` : 十六进制HEX字符串格式
+ *  - `byte` : byte数组
+ * @property {string} data - 字符串数据，当dataType为`text`、`hex`类型的时候使用
+ * @property {Array<number>} byteData - byte数组数据，当dataType为`byte`类型的时候使用
+ */
+export type UtsUdpServerSendMessage = {
+    destAddress ?: string
+    destPort ?: number
+    dataType : string
+    data ?: string
+    byteData ?: Array<number>
+}
+/**
+ * UDP服务端接收消息
+ *  
+ * @property {string} dataType - 数据类型
+ *  - `text` : 文本，使用UTF-8编码
+ *  - `hex` : 十六进制HEX字符串格式
+ *  - `byte` : byte数组
+ * @property {string} data - 字符串数据，当dataType为`text`、`hex`类型的时候使用
+ * @property {Array<number>} byteData - byte数组数据，当dataType为`byte`类型的时候使用
+ */
+export type UtsUdpServerReceiveMessage = {
+    dataType : string
+    data ?: string
+    byteData ?: Array<number>
+}
+/**
+ * UDP服务端链接回调函数
+ */
+export type UtsUdpServerCallback = {
+    /**
+     * 客户端发送过来的数据消息回调
+     * @param {UtsUdpSocketSession} session - 客户端会话信息
+     * @param {UtsUdpServerReceiveMessage} message - 客户端发送过来的消息
+     * @returns {void} 此函数不返回任何值
+     */
+    onReceivedData ?: (session : UtsUdpSocketSession, message : UtsUdpServerReceiveMessage) => void
+    /**
+     * 错误消息回调
+     * @param {string} errorMsg - 错误信息
+     * @returns {void} 此函数不返回任何值
+     */
+    onErrorStr ?: (errorMsg : string) => void
+}
+
+////////////////////// UDP 客户端相关定义 //////////////////////
+
+/**
+ * 创建UDP客户端链接配置类
+ * @property {string} broadcastType - 必填，UdpSocket类型。适用：android,iOS,harmony平台
+ *  - `unicast` : 单播。适用：android,iOS,harmony平台
+ *  - `multicast` : 组播。适用：android,harmony平台。注意：iOS平台不支持组播功能
+ *  - `broadcast` : 广播。适用：android,iOS,harmony平台
+ * @property {string} dataType - 必填，数据格式类型，设置接收的客户端发送过来的数据格式。适用：android,iOS,harmony平台
+ *  - `text` : 文本，使用UTF-8编码。默认格式。
+ *  - `hex` : 十六进制HEX字符串格式
+ *  - `byte` : byte数组，原始二进制字节流
+ * @property {string} destAddress - 目标地址。不同socket类型含义不一样。适用：android,iOS,harmony平台
+ * - `单播` : 指定为目标IP地址。
+ * - `广播` : 指定广播的网络地址，例如：192.168.50.255代表192.168.50.x子网的广播，"255.255.255.255"代表全网广播
+ * - `组播` : 组播的地址，iOS端不支持组播功能。常见的组播地址如下：
+ * （1）`局域网组播` : 使用 239.0.0.0/8，避免与公网组播冲突。常用局域网内组播：239.1.1.X、239.192.1.X
+ * （2）`跨网段组播` : 使用 224.0.1.0/24，需要确保路由器支持组播路由
+ * @property {number} destPort - 目标端口。不同socket类型含义不一样。适用：android,iOS,harmony平台
+ * - `单播` : 指定为目标端口
+ * - `广播` : 指定广播的端口
+ * - `组播` : 指定组播的端口
+ * @property {number} bindLocalPort - 客户端绑定的本地端口。默认为0代表由系统自动分配可用随机端口。适合需要同端口收发消息的场景。适用：android,harmony平台。注意该参数不适用iOS平台。
+ */
+export type UtsUdpClientConfig = {
+    broadcastType : string
+    dataType : string
+    destAddress : string
+    destPort : number
+    bindLocalPort ?: number
+}
+/**
+ * UDP客户端发送消息
+ *  
+ * @property {string} dataType - 数据类型
+ *  - `text` : 文本，使用UTF-8编码
+ *  - `hex` : 十六进制HEX字符串格式
+ *  - `byte` : byte数组
+ * @property {string} data - 字符串数据，当dataType为`text`、`hex`类型的时候使用
+ * @property {Array<number>} byteData - byte数组数据，当dataType为`byte`类型的时候使用
+ */
+export type UtsUdpClientSendMessage = {
+    dataType : string
+    data ?: string
+    byteData ?: Array<number>
+}
+/**
+ * UDP客户端接收消息
+ *  
+ * @property {string} dataType - 数据类型
+ *  - `text` : 文本，使用UTF-8编码
+ *  - `hex` : 十六进制HEX字符串格式
+ *  - `byte` : byte数组
+ * @property {string} data - 字符串数据，当dataType为`text`、`hex`类型的时候使用
+ * @property {Array<number>} byteData - byte数组数据，当dataType为`byte`类型的时候使用
+ */
+export type UtsUdpClientReceiveMessage = {
+    dataType : string
+    data ?: string
+    byteData ?: Array<number>
+}
+/**
+ * UDP客户端链接回调函数
+ */
+export type UtsUdpClientCallback = {
+    /**
+     * 客户端发送过来的数据消息回调
+     * @param {UtsUdpSocketSession} session - 客户端会话信息
+     * @param {UtsUdpClientReceiveMessage} message - 客户端发送过来的消息
+     * @returns {void} 此函数不返回任何值
+     */
+    onReceivedData ?: (session : UtsUdpSocketSession, message : UtsUdpClientReceiveMessage) => void
+    /**
+     * 错误消息回调
+     * @param {string} errorMsg - 错误信息
+     * @returns {void} 此函数不返回任何值
+     */
+    onErrorStr ?: (errorMsg : string) => void
+}
